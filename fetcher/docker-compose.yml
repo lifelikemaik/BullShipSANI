@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  email-fetcher:
+    build: .
+    container_name: email-fetcher
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./temp.txt:/app/temp.txt
+      - ./data:/app/data
+    environment:
+      - EMAIL_USER=${EMAIL_USER:-your-email@example.com}
+      - EMAIL_PASS=${EMAIL_PASS}
+      - POP3_HOST=${POP3_HOST:-your-pop3-server.com}
+      - POP3_PORT=${POP3_PORT:-995}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - BACKEND_URL=${BACKEND_URL:-http://backend:8000}
+    networks:
+      - bullship-network
+
+networks:
+  bullship-network:
+    driver: bridge
